@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  datasense:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: datasense_ai
+    ports:
+      - "8501:8501"    # Streamlit UI
+      - "8000:8000"    # FastAPI (optional direct access)
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - BACKEND_URL=http://localhost:8000
+      - PORT=8501
+      - LOG_LEVEL=INFO
+    volumes:
+      - datasense_data:/app/data
+      - datasense_cache:/app/cache
+      - datasense_logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  datasense_data:
+  datasense_cache:
+  datasense_logs:
