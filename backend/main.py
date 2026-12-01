@@ -25,6 +25,8 @@ _match   = re.match(r"(sk-[A-Za-z0-9\-_]+)", _raw_key.strip())
 
 if _match:
     os.environ["OPENAI_API_KEY"] = _match.group(1)
+elif os.getenv("OPENAI_BASE_URL") and _raw_key.strip():
+    pass  # local OpenAI-compatible server (e.g. Ollama): any non-empty key works
 else:
     # Key missing or malformed — log a clear warning at startup
     print("[DataSense] WARNING: OPENAI_API_KEY not found or invalid in .env — "

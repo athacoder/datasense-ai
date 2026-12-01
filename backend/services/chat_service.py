@@ -86,7 +86,7 @@ def chat(session_id: str, question: str, history: List[Dict], audience: str = "a
     messages.append({"role": "user", "content": user_content})
 
     response = _client().chat.completions.create(
-        model="gpt-4o-mini",
+        model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
         messages=messages,
         temperature=0.3,
         max_tokens=800,

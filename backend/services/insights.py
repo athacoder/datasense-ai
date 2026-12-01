@@ -134,7 +134,7 @@ def _ai_insights(df, eda, domain):
         f'[{{"insight":"...","importance":"high|medium|low","category":"..."}}]'
     )
     resp = _client().chat.completions.create(
-        model="gpt-4o-mini",
+        model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
         messages=[{"role": "user", "content": prompt}],
         temperature=0.4, max_tokens=600,
     )

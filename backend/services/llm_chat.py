@@ -65,7 +65,7 @@ def chat(
         {"answer": str, "model": str, "tokens_used": int}
     """
     client = _get_client()
-    model = model or os.getenv("OPENAI_MODEL", "gpt-3.5-turbo")
+    model = model or os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 
     # Build compact dataset context — never the full dataframe
     context = df_sample_for_llm(df, n_rows=5)
@@ -130,7 +130,7 @@ def generate_insights_with_llm(
     Returns a list of LLM-generated insight dicts.
     """
     client = _get_client()
-    model = os.getenv("OPENAI_MODEL", "gpt-3.5-turbo")
+    model = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
     context = df_sample_for_llm(df)
 
     # Summarize rule-based insights to avoid repetition

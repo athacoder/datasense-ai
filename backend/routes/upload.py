@@ -59,6 +59,8 @@ async def upload_file(file: UploadFile = File(...)):
     session_manager.append_lineage(session_id, {"operation": "Upload & Ingest", "details": ingest_report})
 
     schema = ingestion.detect_schema(df)
+    # Cleaning appends an internal is_outlier flag; report the user's own columns.
+    uploaded_columns = df.width
 
     t1 = pm.start_timer(session_id, "clean")
     df, cleaning_report = cleaning.clean_dataframe(df, session_id)
@@ -103,7 +105,7 @@ async def upload_file(file: UploadFile = File(...)):
         session_id=session_id,
         filename=safe_name,
         rows=eda_result["row_count"],
-        columns=eda_result["column_count"],
+        columns=uploaded_columns,
         file_size_kb=ingest_report["file_size_kb"],
         schema=schema,
         message=f"File processed. {len(insights_list)} insights generated.",

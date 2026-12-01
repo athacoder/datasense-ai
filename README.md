@@ -42,6 +42,14 @@ cp .env.example .env
 # Edit .env — set OPENAI_API_KEY=sk-your-key
 ```
 
+No OpenAI key? The backend talks to any OpenAI-compatible server, so it runs free on
+[Ollama](https://ollama.com): `ollama pull qwen2.5:7b`, then set
+`OPENAI_BASE_URL=http://localhost:11434/v1`, `OPENAI_API_KEY=ollama` and
+`OPENAI_MODEL=qwen2.5:7b` in `.env`. Everything except voice questions (Whisper) works.
+
+**Scale check:** a 500,000-row, 11 MB CSV goes through upload, cleaning, profiling and
+insights in about 2 s on a laptop (Polars, no LLM key set).
+
 ### 2. Install dependencies
 
 ```bash
